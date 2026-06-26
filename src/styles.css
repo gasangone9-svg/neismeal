@@ -1,0 +1,717 @@
+@import url("https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap");
+
+:root {
+  font-family: "Noto Sans KR", sans-serif;
+  color: #282c27;
+  background: #fbfaf5;
+  font-synthesis: none;
+  --green: #2d674b;
+  --green-dark: #214f3a;
+  --mint: #dceade;
+  --cream: #fbfaf5;
+  --orange: #f2a84a;
+  --line: #dedfd5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 10% 18%, rgba(242, 168, 74, 0.08), transparent 24%),
+    radial-gradient(circle at 91% 9%, rgba(77, 131, 91, 0.1), transparent 21%),
+    var(--cream);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.site-header {
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+  height: 94px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  color: inherit;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px 14px 14px 4px;
+  background: var(--green);
+  color: white;
+  font-family: "Gowun Dodum", sans-serif;
+  font-weight: 700;
+  font-size: 21px;
+  transform: rotate(-3deg);
+  box-shadow: 0 6px 14px rgba(38, 94, 67, 0.18);
+}
+
+.brand strong,
+.brand small {
+  display: block;
+}
+
+.brand strong {
+  font-size: 18px;
+  letter-spacing: -0.04em;
+}
+
+.brand small {
+  margin-top: 1px;
+  color: #83867e;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.neis-badge {
+  border: 1px solid #cdd7cc;
+  border-radius: 999px;
+  padding: 7px 12px;
+  color: #607365;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.hero {
+  text-align: center;
+  padding: 62px 24px 38px;
+}
+
+.eyebrow {
+  margin: 0 0 16px;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+}
+
+h1 {
+  margin: 0;
+  font-family: "Gowun Dodum", sans-serif;
+  font-size: clamp(42px, 5vw, 66px);
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: -0.07em;
+}
+
+h1 span {
+  color: var(--green);
+  position: relative;
+}
+
+h1 span::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  right: 0;
+  bottom: 1px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(242, 168, 74, 0.45);
+  z-index: -1;
+}
+
+.hero-copy {
+  margin: 20px 0 38px;
+  color: #787b73;
+  line-height: 1.75;
+  font-size: 15px;
+}
+
+.search-panel {
+  width: min(1090px, 100%);
+  margin: 0 auto;
+  padding: 25px;
+  display: grid;
+  grid-template-columns: 1.05fr 1.8fr 1fr auto;
+  gap: 13px;
+  align-items: end;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(216, 219, 207, 0.9);
+  border-radius: 22px;
+  box-shadow: 0 18px 48px rgba(52, 67, 54, 0.1);
+  position: relative;
+  z-index: 3;
+}
+
+.field {
+  position: relative;
+  min-width: 0;
+}
+
+.field label {
+  display: block;
+  margin: 0 0 9px 2px;
+  color: #666b63;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  height: 50px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  outline: 0;
+  background: #fff;
+  color: #343832;
+  padding: 0 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: #76a287;
+  box-shadow: 0 0 0 3px rgba(73, 125, 89, 0.12);
+}
+
+.select-wrap {
+  position: relative;
+}
+
+.select-wrap select {
+  appearance: none;
+  padding-right: 38px;
+}
+
+.select-wrap::after {
+  content: "⌄";
+  position: absolute;
+  right: 15px;
+  top: 11px;
+  color: #6f746c;
+  pointer-events: none;
+}
+
+.input-button {
+  display: flex;
+}
+
+.input-button input {
+  border-radius: 11px 0 0 11px;
+}
+
+.secondary-button {
+  flex: 0 0 85px;
+  border: 1px solid var(--line);
+  border-left: 0;
+  border-radius: 0 11px 11px 0;
+  background: #f4f5f0;
+  color: #485248;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.secondary-button:hover {
+  background: #e9eee7;
+}
+
+.primary-button {
+  height: 50px;
+  min-width: 155px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--green);
+  color: white;
+  padding: 0 20px;
+  font-weight: 700;
+  box-shadow: 0 8px 18px rgba(39, 94, 67, 0.22);
+  transition: background 0.2s, transform 0.2s;
+}
+
+.primary-button:hover:not(:disabled) {
+  background: var(--green-dark);
+  transform: translateY(-1px);
+}
+
+.primary-button span {
+  margin-right: 5px;
+  font-size: 19px;
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.school-results {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  max-height: 270px;
+  overflow: auto;
+  border: 1px solid #d8ddd4;
+  border-radius: 13px;
+  background: white;
+  box-shadow: 0 16px 35px rgba(43, 52, 44, 0.18);
+  z-index: 10;
+}
+
+.school-results button {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid #eff0ec;
+  background: white;
+  padding: 13px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+}
+
+.school-results button:last-child {
+  border-bottom: 0;
+}
+
+.school-results button:hover {
+  background: #f4f8f3;
+}
+
+.school-results strong,
+.school-results small {
+  display: block;
+}
+
+.school-results strong {
+  font-size: 14px;
+}
+
+.school-results small {
+  margin-top: 4px;
+  color: #8a8d86;
+  font-size: 10px;
+}
+
+.school-results em {
+  color: #66806d;
+  font-size: 10px;
+  font-style: normal;
+  white-space: nowrap;
+}
+
+.field-message {
+  position: absolute;
+  top: calc(100% + 9px);
+  left: 2px;
+  margin: 0;
+  font-size: 11px;
+}
+
+.field-message.error {
+  color: #b24b43;
+}
+
+.field-message.selected {
+  color: var(--green);
+}
+
+.field-message.selected span {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  margin-right: 3px;
+  border-radius: 50%;
+  background: var(--green);
+  color: white;
+  font-size: 9px;
+}
+
+.field-message.selected small {
+  margin-left: 7px;
+  color: #93968f;
+}
+
+.meal-section {
+  width: min(1180px, calc(100% - 48px));
+  min-height: 410px;
+  margin: 32px auto 80px;
+  padding-top: 34px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 20px;
+}
+
+.section-heading p {
+  margin: 0 0 6px;
+  color: #728076;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-family: "Gowun Dodum", sans-serif;
+  font-size: 28px;
+  letter-spacing: -0.04em;
+}
+
+.lunch-chip {
+  padding: 7px 12px;
+  border: 1px solid #d6ddd4;
+  border-radius: 999px;
+  color: #5f6a61;
+  background: #fff;
+  font-size: 11px;
+}
+
+.lunch-chip i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 4px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+
+.notice {
+  margin: 0 0 16px;
+  border: 1px solid #ead9c6;
+  border-radius: 12px;
+  background: #fff8ee;
+  color: #865f34;
+  padding: 13px 16px;
+  font-size: 13px;
+}
+
+.meal-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+
+.meal-card {
+  min-height: 330px;
+  padding: 20px;
+  border: 1px solid #dde1d8;
+  border-radius: 17px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 7px 18px rgba(60, 69, 60, 0.05);
+}
+
+.meal-card:nth-child(3) {
+  border-top: 3px solid var(--orange);
+}
+
+.card-date {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  padding-bottom: 16px;
+  border-bottom: 1px dashed #dde0d9;
+}
+
+.card-date > span {
+  width: 37px;
+  height: 37px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 37px;
+  border-radius: 12px;
+  background: var(--mint);
+  color: var(--green);
+  font-weight: 800;
+}
+
+.card-date strong,
+.card-date small {
+  display: block;
+}
+
+.card-date strong {
+  font-size: 14px;
+}
+
+.card-date small {
+  margin-top: 3px;
+  color: #969a92;
+  font-size: 9px;
+}
+
+.meal-card ol {
+  list-style: none;
+  padding: 13px 0 0;
+  margin: 0;
+}
+
+.meal-card li {
+  position: relative;
+  padding: 5px 0 5px 13px;
+  color: #4d524b;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.meal-card li::before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: 12px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #90a593;
+}
+
+.calories {
+  margin: 15px 0 0;
+  border-top: 1px solid #f0f1ed;
+  padding-top: 10px;
+  color: #a07d50;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.meal-card.empty {
+  background: rgba(247, 247, 243, 0.8);
+}
+
+.no-meal {
+  min-height: 220px;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  color: #a1a49d;
+}
+
+.no-meal span {
+  font-size: 28px;
+  color: #c4c7c0;
+}
+
+.no-meal p {
+  font-size: 11px;
+}
+
+.empty-state {
+  min-height: 330px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  text-align: center;
+  border: 1px dashed #d8dcd3;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.43);
+}
+
+.empty-state h3 {
+  margin: 22px 0 7px;
+  font-family: "Gowun Dodum", sans-serif;
+  font-size: 20px;
+}
+
+.empty-state p {
+  margin: 0;
+  color: #92968e;
+  font-size: 12px;
+}
+
+.empty-illustration {
+  width: 120px;
+  height: 80px;
+  position: relative;
+}
+
+.tray {
+  position: absolute;
+  inset: 14px 7px 0;
+  border: 4px solid #71907a;
+  border-radius: 15px;
+  transform: rotate(-2deg);
+}
+
+.tray-rice,
+.tray-soup,
+.tray-side {
+  position: absolute;
+  border: 3px solid #71907a;
+  color: transparent;
+}
+
+.tray-rice {
+  left: 8px;
+  top: 9px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #edf4e9;
+}
+
+.tray-soup {
+  right: 8px;
+  top: 9px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #f7e6c8;
+}
+
+.tray-side {
+  bottom: 7px;
+  width: 18px;
+  height: 10px;
+  border-radius: 4px;
+  background: #f2b86d;
+}
+
+.tray-side.one {
+  left: 12px;
+}
+
+.tray-side.two {
+  left: 39px;
+  background: #d9e7d5;
+}
+
+.tray-side.three {
+  right: 12px;
+  background: #efc4b2;
+}
+
+.steam {
+  position: absolute;
+  top: -8px;
+  color: #71907a;
+  font-family: serif;
+  font-size: 30px;
+  transform: rotate(80deg);
+}
+
+.steam-one {
+  left: 33px;
+}
+
+.steam-two {
+  right: 28px;
+  top: -2px;
+}
+
+footer {
+  min-height: 100px;
+  padding: 28px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  border-top: 1px solid #e4e5df;
+  color: #969991;
+  font-size: 10px;
+}
+
+footer p {
+  margin: 0;
+}
+
+footer span::before {
+  content: "·";
+  margin-right: 20px;
+}
+
+@media (max-width: 950px) {
+  .search-panel {
+    grid-template-columns: 1fr 1.5fr;
+  }
+
+  .primary-button {
+    width: 100%;
+  }
+
+  .meal-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 620px) {
+  .site-header,
+  .meal-section {
+    width: min(100% - 28px, 1180px);
+  }
+
+  .site-header {
+    height: 78px;
+  }
+
+  .neis-badge {
+    display: none;
+  }
+
+  .hero {
+    padding: 44px 14px 20px;
+  }
+
+  h1 {
+    font-size: 39px;
+  }
+
+  .desktop-only {
+    display: none;
+  }
+
+  .search-panel {
+    padding: 18px;
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .field-message {
+    position: static;
+    margin: 7px 0 -5px;
+  }
+
+  .meal-section {
+    margin-top: 18px;
+  }
+
+  .meal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .meal-card {
+    min-height: 0;
+  }
+
+  .no-meal {
+    min-height: 100px;
+  }
+
+  footer {
+    display: block;
+    text-align: center;
+    line-height: 1.8;
+  }
+
+  footer span::before {
+    display: none;
+  }
+}
