@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   getWeekdays,
   getWeeklyMealInfo,
@@ -8,6 +8,29 @@ import {
 import { EDUCATION_OFFICES } from "./data/educationOffices";
 
 const DAY_NAMES = ["월", "화", "수", "목", "금"];
+const STORAGE_KEY = "teamsapp_meal:last-search";
+
+function readLastSearch() {
+  if (typeof window === "undefined") {
+    return { officeCode: "B10", schoolQuery: "" };
+  }
+
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) {
+      return { officeCode: "B10", schoolQuery: "" };
+    }
+
+    const parsed = JSON.parse(raw);
+    const hasOffice = EDUCATION_OFFICES.some((office) => office.code === parsed?.officeCode);
+    return {
+      officeCode: hasOffice ? parsed.officeCode : "B10",
+      schoolQuery: typeof parsed?.schoolQuery === "string" ? parsed.schoolQuery : "",
+    };
+  } catch {
+    return { officeCode: "B10", schoolQuery: "" };
+  }
+}
 
 function todayString() {
   const now = new Date();
@@ -42,8 +65,8 @@ function EmptyIllustration() {
 }
 
 export default function App() {
-  const [officeCode, setOfficeCode] = useState("B10");
-  const [schoolQuery, setSchoolQuery] = useState("");
+  const [officeCode, setOfficeCode] = useState(() => readLastSearch().officeCode);
+  const [schoolQuery, setSchoolQuery] = useState(() => readLastSearch().schoolQuery);
   const [selectedSchool, setSelectedSchool] = useState(null);
   const [date, setDate] = useState(todayString);
   const [schools, setSchools] = useState([]);
@@ -57,6 +80,20 @@ export default function App() {
     () => EDUCATION_OFFICES.find((office) => office.code === officeCode)?.name ?? "",
     [officeCode],
   );
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({
+          officeCode,
+          schoolQuery,
+        }),
+      );
+    } catch {
+      // Ignore localStorage write failures (private mode or blocked storage).
+    }
+  }, [officeCode, schoolQuery]);
 
   const handleOfficeChange = (event) => {
     setOfficeCode(event.target.value);
